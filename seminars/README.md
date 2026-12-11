@@ -1,3 +1,3 @@
 # Seminars
 
-Weekly seminar notes, one folder per week (`week-01`, `week-02`, ...). Each week: what was read, what was discussed, decisions made, and next tasks. Decisions that change direction go to `decision-log.md` as well.
+Use the [meeting minutes template](../templates/meeting-minutes-template.md) to record readings, discussion, decisions, and next tasks. Keep one folder per week, as in [Week 01](week-01/) and [Week 02](week-02/). Record decisions that change direction in the [decision log](../governance/decision-log.md).

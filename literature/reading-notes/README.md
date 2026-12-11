@@ -1,3 +1,3 @@
 # Reading Notes
 
-One note per paper, named `year-firstauthor-keywords.md`. Use `templates/paper-reading-template.md`. One claim per line; distinguish what the paper shows from what it suggests.
+Use the [paper reading template](../../templates/paper-reading-template.md) for one note per paper, named `year-firstauthor-keywords.md`. Write one claim per line and distinguish what the paper shows from what it suggests.
