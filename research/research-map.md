@@ -9,4 +9,4 @@ The full Research Map (v1.0) lives in the planning conversation: *LLM Reinforcem
 
 ## Reading list
 
-The 13-paper reading list for this phase is in `literature/bibliography.bib`. The closest prior work for the game-playing direction is Akata et al. (2025), *Playing repeated games with large language models*, Nature Human Behaviour — read it before adopting any repeated-games question.
+The [bibliography](../literature/bibliography.bib) contains the 13-paper reading list for this phase. The closest prior work for the game-playing direction is Akata et al. (2025), *Playing repeated games with large language models*, Nature Human Behaviour — read it before adopting any repeated-games question.

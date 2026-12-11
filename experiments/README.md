@@ -1,10 +1,8 @@
 # Experiments
 
-- `experiment-registry.md` — every experiment, with status.
-- `hypotheses/` — hypothesis records.
-- `protocols/` — experiment protocols.
-- `results/` — results, including negative results.
-- One folder per experiment (`LO-EXP-XXX`), copied from `templates/experiment-template.md`.
+- [Experiment registry](experiment-registry.md) tracks each experiment and its status.
+- [Hypotheses](hypotheses/), [protocols](protocols/), and [results](results/) hold records by type.
+- Create one folder per experiment (`LO-EXP-XXX`) and start its README from the [experiment template](../templates/experiment-template.md).
 
 ## Rules
 

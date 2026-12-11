@@ -1,6 +1,6 @@
 # Idea card: When Does Environment-Grounded Verification Improve Self-Generated Training Data?
 
-- Author / date: Raised in a ChatGPT discussion with the user ("学习自我改进 Agent", 2026-11-19); recorded by Muse, 2026-11-19
+- Author / date: Raised in a ChatGPT discussion with the user on 2026-11-19 ("Studying Self-Improving Agents", translated title), then recorded by Muse that day.
 - Related direction: other (self-improvement / self-generated training data — not A1 cross-game transfer, not Blank A)
 
 ## Problem
@@ -28,4 +28,6 @@ To be decided after the feasibility study. Proposed testbed: a Coding Agent (cod
 
 ## Status: idea / Novelty Gate screening done — verdict MODIFY (2026-11-19)
 
-Draft: `novelty-assessment-env-verification-draft.md`. The broad question is partly answered: OpenCodeInstruct (Ahmad et al. 2025) already compares LLM-judgment filtering against execution filtering for training data and reports the judge more effective; SSD (Zhang et al. 2026) shows raw unverified self-generated data alone lifts Qwen3-30B 42.4% → 55.3% pass@1 on LiveCodeBench v6. Still open: the controlled four-group factorial with strict equal budgets, and the B-vs-C disagreement analysis as the headline finding. Not adopted as a research direction — direction decisions belong to the human team, and this is a different direction from A1. Do not start coding; the next step would be a full read of OpenCodeInstruct Table 4.
+This summary refers to a draft titled `novelty-assessment-env-verification-draft.md`, which is not tracked in this repository.
+
+The broad question is partly answered: OpenCodeInstruct (Ahmad et al. 2025) already compares LLM-judgment filtering against execution filtering for training data and reports the judge more effective; SSD (Zhang et al. 2026) shows raw unverified self-generated data alone lifts Qwen3-30B 42.4% → 55.3% pass@1 on LiveCodeBench v6. Still open: the controlled four-group factorial with strict equal budgets, and the B-vs-C disagreement analysis as the headline finding. Not adopted as a research direction — direction decisions belong to the human team, and this is a different direction from A1. Do not start coding; the next step would be a full read of OpenCodeInstruct Table 4.

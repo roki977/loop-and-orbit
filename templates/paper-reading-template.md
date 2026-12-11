@@ -1,4 +1,4 @@
-# Paper reading: <title>
+# Paper reading `<title>`
 
 | Field | Content |
 |---|---|

@@ -2,7 +2,7 @@
 
 ## Files
 
-- `bibliography.bib` — full citation data for the reading list.
-- `literature-matrix.csv` — one row per paper. Only include papers that have been **personally verified** (the source can be opened). Columns: Paper, Year, Link, Relevant direction, What it did, Method, Main finding, Still unsolved / our opening, Reader, Verified.
-- `reading-notes/` — reading notes, named `year-firstauthor-keywords.md`.
-- `related-work/` — notes on neighbouring fields.
+- [Bibliography](bibliography.bib) contains full citation data for the reading list.
+- [Literature matrix](literature-matrix.csv) has one row per paper. Only include papers whose sources you have opened and verified. The matrix records the paper, year, link, relevant direction, what the paper did, method, main finding, open questions, reader, and verification status.
+- [Reading notes](reading-notes/) use filenames of the form `year-firstauthor-keywords.md`.
+- [Related work](related-work/) contains notes on neighbouring fields.
