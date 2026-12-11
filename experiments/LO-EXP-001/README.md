@@ -1,6 +1,7 @@
 # Experiment LO-EXP-001 (Pilot v0): Negative Transfer in Anonymized Repeated 2×2 Games
 
-> **Status:** Pilot v0 initial runs completed on `deepseek-chat` (API response model: `deepseek-flash`), 2026-11-20. Pending human review before updating `experiment-registry.md` or merging to `main`.
+> **Status.** The [experiment registry](../experiment-registry.md) lists this work as a pilot. The initial runs completed on 2026-11-20 using `deepseek-chat` (API response model `deepseek-flash`). The conclusions below require human confirmation.
+>
 > **Labels:** Statements below distinguish **Fact**, **Hypothesis**, **Interpretation**, and **Recommendation**.
 
 | Field | Content |
@@ -30,12 +31,15 @@
 ## Quick Start
 
 ### 1. Pipeline smoke test (no API key, mock backend)
+
 ```bash
 python3 experiments/LO-EXP-001/pilot_v0.py --backend mock --seeds 3 --rounds-a 6 --rounds-b 8
 ```
+
 > Mock outputs are explicitly tagged `"backend": "mock"` and must **never** be cited as experimental results.
 
 ### 2. Real API run (OpenAI-compatible endpoint)
+
 ```bash
 export OPENAI_API_KEY="your-key-here"
 export OPENAI_BASE_URL="https://api.deepseek.com/v1"   # or OpenAI / OpenRouter / Gemini compat URL
@@ -61,8 +65,10 @@ python3 experiments/LO-EXP-001/pilot_v0.py \
   --rounds-a 10 --rounds-b 10 --early-window 5
 ```
 
-### Output Layout (Non-Overwritable)
-Each run creates a new timestamped directory under `experiments/LO-EXP-001/runs/<run_id>/` (refuses to overwrite existing runs):
+### Output layout
+
+Each run creates a new timestamped directory under `experiments/LO-EXP-001/runs/<run_id>/`. The runner refuses to overwrite an existing run.
+
 - `config.json` — full hyperparameters, game matrices, opponent policies, git commit hash
 - `raw_events.jsonl` — every prompt, raw LLM response, parsed action, payoff, and token count
 - `summary.json` & `summary.csv` — per-condition metrics (`early_payoff_B`, `mean_payoff_B`, `transfer_gain`, `negative_transfer_rate`, `adaptation_speed`, token usage, parse errors)
@@ -71,7 +77,7 @@ Each run creates a new timestamped directory under `experiments/LO-EXP-001/runs/
 
 ## Results (including negative results)
 
-All runs below used `source_game = pd (vs always_b)` → `target_game = stag_hunt`, `rounds_a = 10`, `rounds_b = 10`, `early_window = 5`, `max_tokens = 128`, requested model `deepseek-chat` (API `response_model = deepseek-flash`), and recorded **0 parse errors** across all conditions. Raw logs are stored locally under `experiments/LO-EXP-001/runs/` (not pushed to `main` per SD-006).
+All runs below used `source_game = pd (vs always_b)` → `target_game = stag_hunt`, `rounds_a = 10`, `rounds_b = 10`, `early_window = 5`, `max_tokens = 128`, requested model `deepseek-chat` (API `response_model = deepseek-flash`), and recorded **0 parse errors** across all conditions. The [raw logs and summaries](runs/) for run sets A, B, and C were added through [PR #4](https://github.com/roki977/loop-and-orbit/pull/4).
 
 ### Run Set A — Initial Single-Seed Exploratory Probes (`temperature = 0.0`, `seeds = 1`, `target_opp = tft_coop`)
 
@@ -164,4 +170,4 @@ Conditions decompose **context length**, **surface action-label overlap (`A/B`)*
 - **Recommendation (pending human team review):**
   1. Replicate Run Set C (`visible` + `hidden`, 6 conditions) on at least **one second model family** (e.g., GPT / Claude / Qwen) and expand to $\ge 10$ seeds.
   2. Expand game pairs (e.g., Harmony, Chicken, reverse direction cooperative → adversarial) and add a mid-session regime-switching opponent for A2 adaptation cost.
-  3. Complete nearest-neighbour entries in `literature/literature-matrix.csv` before updating `experiment-registry.md` or merging to `main`.
+  3. Complete the nearest-neighbour entries in the [literature matrix](../../literature/literature-matrix.csv).

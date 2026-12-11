@@ -2,11 +2,9 @@
 
 Research hub for studying how general-purpose agents make decisions, form strategies, adapt to opponents, and fail in interactive environments. The main instrument is games: they provide a controlled setting for observing decision-making, memory, planning, and adaptation, and a bridge toward embodied settings.
 
-A supporting interactive math reference platform lives in `demo/`: it is a just-in-time companion for looking up general mathematical background behind the literature, and is not part of the research line described below.
-
 ## Status
 
-The main research line is **not yet decided**. Current candidates (see `research/research-questions.md`, from the planning conversation, 2026-11-17):
+The main research line is **not yet decided**. The [research questions](research/research-questions.md) record five candidate directions from the 2026-11-17 planning conversation.
 
 - **A — Strategy formation and opponent adaptation.** How does a general LLM agent form a strategy from an opponent's history, and can it adapt in time when the opponent changes strategy?
 - **B — Reward vs. true goals.** Does a high reward mean the agent actually completed the task? (Reward hacking, specification gaming.)
@@ -14,37 +12,31 @@ The main research line is **not yet decided**. Current candidates (see `research
 - **D — What are agent scaffolds for?** When do planning, memory, reflection, and opponent modelling help?
 - **E — Multi-agent games and cooperation.** What cooperation, competition, coordination, and group behaviour emerge when several general agents interact?
 
-Preferred main-line candidate: **A1 — conditions and boundaries of cross-game strategy transfer**, with A2 (cost of adaptation) as an evaluation dimension and A3 (memory helps or hurts) as a mechanism variable. Every candidate must pass the Novelty Gate (`research/novelty-assessment.md`) before it is adopted.
+The preferred candidate is **A1, conditions and boundaries of cross-game strategy transfer**, with A2 (cost of adaptation) as an evaluation dimension and A3 (the effect of memory) as a mechanism variable. Candidates must pass the [Novelty Gate](research/novelty-assessment.md) before adoption. The [LO-EXP-001 pilot](experiments/LO-EXP-001/README.md) contains the initial runs and links to their logs.
 
 ## Structure
 
-```
-governance/    Decision rules, AI agent charter, contribution guide, decision log
-research/      Research questions, research map, novelty assessments, open problems, ideas
-literature/    Bibliography, literature matrix, reading notes, related work
-experiments/   Registry, hypotheses, protocols, results (one folder per experiment)
-seminars/      Weekly seminar notes (week-01, week-02, ...)
-publications/  Papers, technical reports, WeChat articles (drafts / published / archive)
-notebooks/     Colab notebooks (T4), named after their experiment
-templates/     Canonical templates (paper reading, experiment, meeting minutes, research idea)
-demo/          Supporting interactive math reference platform (standalone HTML + docs)
-```
+| Directory | Contents |
+| --- | --- |
+| [Research](research/) | Research questions, roadmap, novelty assessments, open problems, and ideas |
+| [Experiments](experiments/) | Experiment registry, protocols, pilot results, and run logs |
+| [Literature](literature/) | Bibliography, literature matrix, reading notes, and related work |
+| [Seminars](seminars/) | Weekly seminar notes |
+| [Publications](publications/) | Papers, technical reports, and WeChat articles |
+| [Notebooks](notebooks/) | Colab notebook conventions |
+| [Governance](governance/) | Decision rules, AI agent charter, contribution workflow, and decision log |
+| [Templates](templates/) | Templates for paper reading, experiments, meeting minutes, and research ideas |
+| [Demo](demo/) | Interactive reference for the mathematical background |
 
-The root `index.html` is a small redirect that lets GitHub Pages serve the demo from the repository URL.
+## Interactive Math Atlas
 
-## Interactive math atlas demo (supporting reference platform)
+The atlas is a supporting reference for the mathematics used in the literature. It includes 41 interactive modules, a concept map, and five guided learning paths. It opens in English on a first visit and remembers the selected language on subsequent visits.
 
-**Positioning:** this directory is a companion for looking up and building intuition about mathematical background, not part of the research line described above. Most of its 41 modules cover general, textbook-level principles (maximum likelihood, Bayes, KL divergence, PCA, gradient descent, Bellman equations, and so on); they are included so that papers, seminar notes, and experiment logs are easier to read. Nothing here is a research result, a dataset, or a publication claim, and the atlas is not a citable source for research conclusions.
-
-**Live demo (no account or repository settings required):** https://raw.githack.com/roki977/loop-and-orbit/main/demo/index.html — serves `demo/index.html` directly from this repository. A first visit shows a one-time "Open the page" confirmation from the host; subsequent visits and refreshes go straight to the atlas. No build step, no admin permission, and the link follows future changes to `main`.
-
-**Optional GitHub Pages entry:** the root `index.html` redirects to `demo/index.html`. If repository admin access becomes available, enable Pages in Settings → Pages → Build and deployment (Source: Deploy from a branch, Branch `main`, Folder `/ (root)`) to serve https://roki977.github.io/loop-and-orbit/.
-
-`demo/index.html` is a standalone, bilingual interactive atlas of 41 mathematical ideas behind machine learning, from maximum likelihood estimation to self-play. It contains 41 live canvas modules, a 41-node / 47-bridge concept map with derivation formulas, five guided learning paths, and per-card references. Open the file directly in a browser (CDN access required) or serve the folder locally; use the **Language: EN** button for English.
-
-Documentation: `demo/INTRO.md` explains the project's role and scope boundary; `demo/README.md` covers how to run it and its known limitations; `demo/REVIEW.md` is an assessment of the demo and its explanatory/reference apparatus, with verified facts, judgements, and recommendations kept separate. The demo file is kept byte-identical to the supplied artifact; no research claims are made from it.
+The [live demo](https://raw.githack.com/roki977/loop-and-orbit/main/demo/index.html) may show a confirmation on the first visit. The [demo README](demo/README.md) covers local use, hosting, and known limitations.
 
 ## Working rules
+
+See [Contributing](CONTRIBUTING.md) for the review workflow.
 
 1. **No fabrication.** No invented papers, citations, results, or benchmark numbers. Every citation must be verifiable; every result must trace to an experiment record.
 2. **Check prior work first.** Before proposing a question, search directly related and neighbouring work and record what is established and what is still open.

@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Loop & Orbit · 交互式数学图鉴</title>
+  <title>Loop &amp; Orbit · Interactive Mathematical Atlas</title>
+
+  <script>
+    const root = document.documentElement;
+    root.classList.add('language-pending');
+    document.addEventListener('DOMContentLoaded', () => root.classList.remove('language-pending'), { once: true });
+  </script>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -33,6 +39,7 @@
     }
 
     html { scroll-behavior: smooth; }
+    html.language-pending body { visibility: hidden; }
 
     body {
       background-color: var(--bg-paper);
@@ -496,7 +503,7 @@
               <button data-mi-shape="seg" class="mi-shape-btn px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">分段</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>Pearson 只测线性关系，互信息测任意统计依赖——它本质上就是联合分布与边缘分布乘积之间的 KL 散度。几百列里一分钟筛掉一半无关列，靠的就是它。注意：分数高只说明“有关联”，不含方向、更不含因果。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> Pearson 只测线性关系，互信息测任意统计依赖——它本质上就是联合分布与边缘分布乘积之间的 KL 散度。几百列里一分钟筛掉一半无关列，靠的就是它。注意：分数高只说明“有关联”，不含方向、更不含因果。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('kl')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#2563eb] hover:text-[#2563eb] transition">3. 交叉熵与 KL 散度</button>
@@ -626,7 +633,7 @@
             </label>
             <button id="logx-mode" class="px-2.5 py-1.5 rounded-lg bg-[#2563eb] text-white font-medium hover:bg-[#1d4ed8] transition shrink-0">当前：log1p 变换</button>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>收入、房价、销量都是“按倍数增长”的右偏长尾变量，直接喂模型会被极端值主导。log 治偏态、标准化治量纲，两者不可互相替代——点上面按钮对比：标准化只平移缩放、不改变分布形状，log 改的是形状本身。另：log(x) 遇 0 变 $-\infty$，必须用 log1p 且 $x\ge 0$。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 收入、房价、销量都是“按倍数增长”的右偏长尾变量，直接喂模型会被极端值主导。log 治偏态、标准化治量纲，两者不可互相替代——点上面按钮对比：标准化只平移缩放、不改变分布形状，log 改的是形状本身。另：log(x) 遇 0 变 $-\infty$，必须用 log1p 且 $x\ge 0$。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('mi')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#2563eb] hover:text-[#2563eb] transition">4. 互信息</button>
@@ -670,7 +677,7 @@
               <button id="te-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>类别只有 1 条样本时，naive 编码值就等于它自己的 $y$，CV 分数漂亮到毫无意义、上线立刻崩。平滑只降小样本方差、不消除自我泄漏，只有 OOF 才是真解法：该折的编码只用其余折算。看到任何用了 $y$ 的特征，第一反应应该是“它在哪一折上 fit 的”。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 类别只有 1 条样本时，naive 编码值就等于它自己的 $y$，CV 分数漂亮到毫无意义、上线立刻崩。平滑只降小样本方差、不消除自我泄漏，只有 OOF 才是真解法：该折的编码只用其余折算。看到任何用了 $y$ 的特征，第一反应应该是“它在哪一折上 fit 的”。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('bayes')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#2563eb] hover:text-[#2563eb] transition">2. 贝叶斯更新</button>
@@ -802,7 +809,7 @@
               <button id="tree-regen" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">换一批数据</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>树模型家族（随机森林、XGBoost）的地基。树天然能拟合非线性与特征交互，代价是阶梯状边界、对数据敏感——这正是下一张卡要讲的。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 树模型家族（随机森林、XGBoost）的地基。树天然能拟合非线性与特征交互，代价是阶梯状边界、对数据敏感——这正是下一张卡要讲的。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('te')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#2563eb] hover:text-[#2563eb] transition">8. Target Encoding</button>
@@ -846,7 +853,7 @@
               <button id="boost-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>与随机森林并列的另一大集成思想，是 XGBoost / LightGBM 的直接前身。注意：Boosting 降的是偏差，树太多会过拟合——和随机森林“树多只降方差”正好相反。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 与随机森林并列的另一大集成思想，是 XGBoost / LightGBM 的直接前身。注意：Boosting 降的是偏差，树太多会过拟合——和随机森林“树多只降方差”正好相反。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('tree')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#2563eb] hover:text-[#2563eb] transition">11. 决策树分裂</button>
@@ -1065,7 +1072,7 @@
             </label>
             <button id="relu-toggle" class="px-2.5 py-1.5 rounded-lg bg-[#7c3aed] text-white font-medium hover:bg-[#6d28d9] transition shrink-0">加入 ReLU：开</button>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>一句话解释“为什么深度网络必须有激活函数”——深度本身不带来表达能力，非线性才是关键。这是理解所有深网的前提。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 一句话解释“为什么深度网络必须有激活函数”——深度本身不带来表达能力，非线性才是关键。这是理解所有深网的前提。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('gd')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#d97706] hover:text-[#d97706] transition">16. 梯度下降</button>
@@ -1146,7 +1153,7 @@
             </label>
             <button id="bv-resample" class="px-2.5 py-1.5 rounded-lg bg-[#059669] text-white font-medium hover:bg-[#047857] transition shrink-0">换一批数据重训</button>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>这是调参的通用理论框架——树深、Dropout、集成，本质都在调这个配比。U 形曲线的底部才是目标，不是训练误差最低处。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 这是调参的通用理论框架——树深、Dropout、集成，本质都在调这个配比。U 形曲线的底部才是目标，不是训练误差最低处。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：无（本线路起点）</span>
             <span>·</span><span>接下来：</span>
@@ -1188,7 +1195,7 @@
             </label>
             <button id="drop-step" class="px-2.5 py-1.5 rounded-lg bg-[#059669] text-white font-medium hover:bg-[#047857] transition shrink-0">训练一步（重新随机熄灭）</button>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>最直观的深度学习正则化手段之一，机制与加惩罚项完全不同：Ridge 是确定性地缩权重，Dropout 是训练时随机掩码。保留的神经元要除以 $1-p$ 缩放，是为了让训练和预测时的输出量级一致。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 最直观的深度学习正则化手段之一，机制与加惩罚项完全不同：Ridge 是确定性地缩权重，Dropout 是训练时随机掩码。保留的神经元要除以 $1-p$ 缩放，是为了让训练和预测时的输出量级一致。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('biasvar')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#059669] hover:text-[#059669] transition">19. 偏差—方差分解</button>
@@ -1235,7 +1242,7 @@
               <button id="bn-mode" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">当前：训练模式</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>深网“训得动、训得快”的关键工程件。小心真实 bug：推理时单张图没有 batch 统计量，要改用训练期累积的滑动平均；batch 太小（&lt;8）时 BN 不可靠；微调时常冻结 BN 层。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 深网“训得动、训得快”的关键工程件。小心真实 bug：推理时单张图没有 batch 统计量，要改用训练期累积的滑动平均；batch 太小（&lt;8）时 BN 不可靠；微调时常冻结 BN 层。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('dropout')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#059669] hover:text-[#059669] transition">20. Dropout</button>
@@ -1284,7 +1291,7 @@
               <button id="es-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>四种正则里，早停作用于“训练时长”，免费，但需要可靠的验证集。判断曲线：正常学习是训练、验证损失一起降、差距小；过拟合是训练损失持续降、验证损失先降后升、差距不断扩大。重要警告：用了早停的验证集，就不能再当作无偏评估集——最终指标请用交叉验证或独立测试集确认。参数示例（Keras）：monitor="val_loss"，min_delta=0.001（小于 0.001 的改善不算），patience=20，restore_best_weights=True；epochs 设 500 也无妨，早停会在适当时机提前结束。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 四种正则里，早停作用于“训练时长”，免费，但需要可靠的验证集。判断曲线：正常学习是训练、验证损失一起降、差距小；过拟合是训练损失持续降、验证损失先降后升、差距不断扩大。重要警告：用了早停的验证集，就不能再当作无偏评估集——最终指标请用交叉验证或独立测试集确认。参数示例（Keras）：monitor="val_loss"，min_delta=0.001（小于 0.001 的改善不算），patience=20，restore_best_weights=True；epochs 设 500 也无妨，早停会在适当时机提前结束。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('bn')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#059669] hover:text-[#059669] transition">21. BatchNorm</button>
@@ -1342,7 +1349,7 @@
             </label>
             <span class="text-[#66635e]">开启后重跑：目标编码在切分前就用全部数据（含验证折标签）算好，验证集提前“见过”答案——红线是泄漏分数，蓝线是同一批折的诚实分数。</span>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>Kaggle 认为它比单一验证集更可靠——因为它把“运气”平均掉了，而且每条样本都参与过验证。代价是训练时间约增加 K 倍。适用：数据量较小、需要稳定估计、要做模型选择时。注意三个切分器：常规用 KFold(shuffle=True)，分类任务用 StratifiedKFold 保持正负比例，时间序列只能用 TimeSeriesSplit“用过去预测未来”，绝不能随机切。还有个符号陷阱：sklearn 的误差类指标取负号，neg_mean_absolute_error 返回负数，取平均后要加个负号才是 MAE。最后是 CV 最常见的翻车点——泄漏：任何用到标签的预处理（目标编码、特征选择）都必须只在每一折的训练部分里 fit；若像上面开关演示的那样在切分前用全部数据算好，验证折的答案提前漏进特征，分数再高再稳也是假的，上线立刻打回原形。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> Kaggle 认为它比单一验证集更可靠——因为它把“运气”平均掉了，而且每条样本都参与过验证。代价是训练时间约增加 K 倍。适用：数据量较小、需要稳定估计、要做模型选择时。注意三个切分器：常规用 KFold(shuffle=True)，分类任务用 StratifiedKFold 保持正负比例，时间序列只能用 TimeSeriesSplit“用过去预测未来”，绝不能随机切。还有个符号陷阱：sklearn 的误差类指标取负号，neg_mean_absolute_error 返回负数，取平均后要加个负号才是 MAE。最后是 CV 最常见的翻车点——泄漏：任何用到标签的预处理（目标编码、特征选择）都必须只在每一折的训练部分里 fit；若像上面开关演示的那样在切分前用全部数据算好，验证折的答案提前漏进特征，分数再高再稳也是假的，上线立刻打回原形。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('boosting')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#2563eb] hover:text-[#2563eb] transition">12. 梯度提升</button>
@@ -1391,7 +1398,7 @@
               <button id="bg-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>看公式：树越多，第二项 $\frac{1-\rho}{B}\sigma^2$ 越小；但第一项 $\rho\sigma^2$ 是下限——树加到几百棵以后收益递减，真正关键是降低树之间的相关性（每棵树再随机挑一部分特征，max_features 越小，$\rho$ 越小，但单棵树更弱）。树的数量常用 200~1000，示例用 300。OOB 则是数据紧张时的免费验证集：用袋外样本给每棵树“补考”，就能在不额外划分的情况下估出泛化误差。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 看公式：树越多，第二项 $\frac{1-\rho}{B}\sigma^2$ 越小；但第一项 $\rho\sigma^2$ 是下限——树加到几百棵以后收益递减，真正关键是降低树之间的相关性（每棵树再随机挑一部分特征，max_features 越小，$\rho$ 越小，但单棵树更弱）。树的数量常用 200~1000，示例用 300。OOB 则是数据紧张时的免费验证集：用袋外样本给每棵树“补考”，就能在不额外划分的情况下估出泛化误差。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('kfold')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#2563eb] hover:text-[#2563eb] transition">23. K 折交叉验证</button>
@@ -1431,7 +1438,7 @@
             <button id="perm-group" class="px-2.5 py-1.5 rounded-lg bg-[#1a1a1a] text-white font-medium hover:bg-[#000] transition">成组打乱（面积 + 房间数）</button>
             <button id="perm-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>可解释性三层问题的第一层——“谁重要”。它比树自带的 feature_importances_ 更可信（后者偏好高基数特征且在训练集上统计）。记住两个陷阱：相关特征会互相掩护（单打都不掉分、成组才掉），重要性为负是“建议删除”的信号。必须在未参与训练的数据上算、模型参数冻结。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 可解释性三层问题的第一层——“谁重要”。它比树自带的 feature_importances_ 更可信（后者偏好高基数特征且在训练集上统计）。记住两个陷阱：相关特征会互相掩护（单打都不掉分、成组才掉），重要性为负是“建议删除”的信号。必须在未参与训练的数据上算、模型参数冻结。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('tree')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#2563eb] hover:text-[#2563eb] transition">11. 决策树分裂</button>
@@ -1476,7 +1483,7 @@
               <button data-pdp-mode="centered" class="pdp-mode-btn px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">居中显示</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>只看 PDP 会得出“这个特征没用”的错误结论：PDP 水平、Permutation 排名却很高时，往往是两群人效应相反、平均抵消了（风控、医疗、用户分层里极常见）。另两条边界：相关不等于因果（冰淇淋销量 vs 鲨鱼袭击，混杂变量是夏天），以及外推——图中红色区是没有样本支撑的年龄段，曲线不可信。注意这是<strong>干预</strong>（强行设值），不是条件（只看本来等于该值的那些人）。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 只看 PDP 会得出“这个特征没用”的错误结论：PDP 水平、Permutation 排名却很高时，往往是两群人效应相反、平均抵消了（风控、医疗、用户分层里极常见）。另两条边界：相关不等于因果（冰淇淋销量 vs 鲨鱼袭击，混杂变量是夏天），以及外推——图中红色区是没有样本支撑的年龄段，曲线不可信。注意这是<strong>干预</strong>（强行设值），不是条件（只看本来等于该值的那些人）。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('perm')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#d97706] hover:text-[#d97706] transition">25. Permutation 重要性</button>
@@ -1525,7 +1532,7 @@
             </label>
             <button id="shap-avg" class="px-2.5 py-1.5 rounded-lg bg-[#d97706] text-white font-medium hover:bg-[#b45309] transition shrink-0">全部顺序取平均</button>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>唯一有唯一性定理背书的归因方法：同时满足有效性（账能对上）、对称性、虚拟性、可加性四条公理的分配是唯一的。Permutation 里被“相关掩护”的两个特征（都 ≈0），在 SHAP 里会平分总贡献、两项都显著。代价是指数复杂度 $O(2^{|N|})$，树模型可用 TreeSHAP 精确加速。下图是某条样本的 Waterfall：从基准值 $\phi_0$（背景平均预测）出发逐项加减，终点就是预测值。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 唯一有唯一性定理背书的归因方法：同时满足有效性（账能对上）、对称性、虚拟性、可加性四条公理的分配是唯一的。Permutation 里被“相关掩护”的两个特征（都 ≈0），在 SHAP 里会平分总贡献、两项都显著。代价是指数复杂度 $O(2^{|N|})$，树模型可用 TreeSHAP 精确加速。下图是某条样本的 Waterfall：从基准值 $\phi_0$（背景平均预测）出发逐项加减，终点就是预测值。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('pdp')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#d97706] hover:text-[#d97706] transition">26. PDP / ICE</button>
@@ -1567,7 +1574,7 @@
             <button id="conv-auto" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">自动播放</button>
             <button id="conv-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>整个 CNN 的起点：局部性 + 权值共享 + 平移等变都从这一个滑窗操作长出来。注意一个常被跳过的事实：严格数学卷积要先把核翻转 180°，深度学习框架实际做的是不翻转的互相关——因为核是学出来的，学一个翻转过的核完全等价，所以框架直接省掉翻转，但名字仍叫“卷积”。1×1 卷积也不是“什么都没做”：它在通道方向做全连接，用来压缩或扩张通道数。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 整个 CNN 的起点：局部性 + 权值共享 + 平移等变都从这一个滑窗操作长出来。注意一个常被跳过的事实：严格数学卷积要先把核翻转 180°，深度学习框架实际做的是不翻转的互相关——因为核是学出来的，学一个翻转过的核完全等价，所以框架直接省掉翻转，但名字仍叫“卷积”。1×1 卷积也不是“什么都没做”：它在通道方向做全连接，用来压缩或扩张通道数。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('relu')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#7c3aed] hover:text-[#7c3aed] transition">17. ReLU 与线性坍缩</button>
@@ -1618,7 +1625,7 @@
               <input id="rf-s" type="range" min="1" max="2" step="1" value="1" class="w-full slider-violet" />
             </label>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>理解“为什么现代主干网络全是 3×3 堆叠、网络越深看得越广”的唯一量化依据，也是设计网络深度时最常用的心算工具。提醒：理论感受野 ≠ 有效感受野——实际影响集中在中心，边缘权重很小。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 理解“为什么现代主干网络全是 3×3 堆叠、网络越深看得越广”的唯一量化依据，也是设计网络深度时最常用的心算工具。提醒：理论感受野 ≠ 有效感受野——实际影响集中在中心，边缘权重很小。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('conv')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#7c3aed] hover:text-[#7c3aed] transition">28. 互相关卷积</button>
@@ -1707,7 +1714,7 @@
               <button id="tr-danger" class="px-2.5 py-1.5 rounded-lg bg-[#dc2626] text-white font-medium hover:bg-[#b91c1c] transition">危险：1e-3 微调</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>学习率铁律：微调必须比第一阶段小一到两个量级。用 1e-3 去微调会直接把 ImageNet 学到的特征冲掉——这叫灾难性遗忘（点红色按钮亲眼看看）。另外两个坑：改了 trainable 之后一定要重新 compile，否则优化器里还是旧的变量列表，改动无效；预处理必须用模型自带的 preprocess_input，别换成 /255，否则精度会掉到怀疑数据有问题。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 学习率铁律：微调必须比第一阶段小一到两个量级。用 1e-3 去微调会直接把 ImageNet 学到的特征冲掉——这叫灾难性遗忘（点红色按钮亲眼看看）。另外两个坑：改了 trainable 之后一定要重新 compile，否则优化器里还是旧的变量列表，改动无效；预处理必须用模型自带的 preprocess_input，别换成 /255，否则精度会掉到怀疑数据有问题。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('conv')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#7c3aed] hover:text-[#7c3aed] transition">28. 互相关卷积</button>
@@ -1751,7 +1758,7 @@
               <button id="ag-samples" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">看样本</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>四种正则手段里，数据增强作用于“输入分布”，力度最强，而且不增加推理成本；图像任务里先加数据增强，再加 weight decay，最后才考虑 Dropout。但有三条红线：标签必须保持不变——水平翻转对“猫/狗”安全，对“数字 6/9”“左右眼病变”是灾难（看右下角那格）；验证集与测试集绝不能增强（唯一例外是 TTA 测试时增强）；增强要放在模型里，让每个 epoch 看到的都是新样本，而不是预先算好存盘。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 四种正则手段里，数据增强作用于“输入分布”，力度最强，而且不增加推理成本；图像任务里先加数据增强，再加 weight decay，最后才考虑 Dropout。但有三条红线：标签必须保持不变——水平翻转对“猫/狗”安全，对“数字 6/9”“左右眼病变”是灾难（看右下角那格）；验证集与测试集绝不能增强（唯一例外是 TTA 测试时增强）；增强要放在模型里，让每个 epoch 看到的都是新样本，而不是预先算好存盘。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('transfer')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#7c3aed] hover:text-[#7c3aed] transition">31. 迁移学习 / 微调</button>
@@ -1931,7 +1938,7 @@
               <button id="ql-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>TD 是几乎所有现代 RL 算法的共同底座，Q-Learning、DQN 都是从它长出来的。区分清楚：贝尔曼方程是“价值应该满足什么关系”的定义，价值迭代是已知模型下全状态求解它；Q-Learning 是无模型、在线、每步一次的更新规则，用 TD 误差去逼近那个最优值。蒙特卡洛要等整局结束再回填（无偏但方差大），TD 有偏但方差小、更新快。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> TD 是几乎所有现代 RL 算法的共同底座，Q-Learning、DQN 都是从它长出来的。区分清楚：贝尔曼方程是“价值应该满足什么关系”的定义，价值迭代是已知模型下全状态求解它；Q-Learning 是无模型、在线、每步一次的更新规则，用 TD 误差去逼近那个最优值。蒙特卡洛要等整局结束再回填（无偏但方差大），TD 有偏但方差小、更新快。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('bellman')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#7c3aed] hover:text-[#7c3aed] transition">35. 贝尔曼最优方程</button>
@@ -1977,7 +1984,7 @@
               <button id="bd-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>这是 RL 最经典的难题之一，也是 Q-Learning 能学到最优策略的前提——没有探索，Q 表里没试过的动作永远是 0，Agent 永远不知道更好的路存在。工程上常让 ε 随时间递减：前期多探索、后期多收割。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 这是 RL 最经典的难题之一，也是 Q-Learning 能学到最优策略的前提——没有探索，Q 表里没试过的动作永远是 0，Agent 永远不知道更好的路存在。工程上常让 ε 随时间递减：前期多探索、后期多收割。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('qlearn')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#e11d48] hover:text-[#e11d48] transition">36. Q-Learning</button>
@@ -2025,7 +2032,7 @@
               <input id="ppo-eps" type="range" min="0.1" max="0.3" step="0.1" value="0.2" class="w-full" />
             </label>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>它是“价值方法”之外的另一条主流路线（直接优化策略），也是连接游戏 RL 与大模型对齐（RLHF）的桥梁——ChatGPT 早期对齐训练就用了 PPO 思想。优势为正时夹子限制“多涨”，为负时限制“多跌”，超过区间的那部分不再产生梯度收益，更新幅度被硬性限制。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 它是“价值方法”之外的另一条主流路线（直接优化策略），也是连接游戏 RL 与大模型对齐（RLHF）的桥梁——ChatGPT 早期对齐训练就用了 PPO 思想。优势为正时夹子限制“多涨”，为负时限制“多跌”，超过区间的那部分不再产生梯度收益，更新幅度被硬性限制。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('bandit')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#e11d48] hover:text-[#e11d48] transition">37. ε-greedy 探索</button>
@@ -2069,7 +2076,7 @@
               <button id="mm-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>Minimax 的代价是 $O(b^d)$——井字棋（分支 ≤ 9、深度有限）没问题，围棋的分支因子和深度会让它直接爆炸。Alpha-Beta 在理想排序下把复杂度降到 $O(b^{d/2})$，是国际象棋引擎、ConnectX、Othello 这些经典棋类 AI 的基石。注意前提是“理想排序”：好的分支恰好先被搜索，剪枝才最有效；顺序乱了效果就打折，工程上常配合启发式排序先把有希望的动作排前面。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> Minimax 的代价是 $O(b^d)$——井字棋（分支 ≤ 9、深度有限）没问题，围棋的分支因子和深度会让它直接爆炸。Alpha-Beta 在理想排序下把复杂度降到 $O(b^{d/2})$，是国际象棋引擎、ConnectX、Othello 这些经典棋类 AI 的基石。注意前提是“理想排序”：好的分支恰好先被搜索，剪枝才最有效；顺序乱了效果就打折，工程上常配合启发式排序先把有希望的动作排前面。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('bellman')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#7c3aed] hover:text-[#7c3aed] transition">35. 贝尔曼最优方程</button>
@@ -2121,7 +2128,7 @@
               <button id="mcts-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>MCTS 是 AlphaGo 的心脏，也是从“确定性搜索”走向“随机模拟搜索”的分水岭。Minimax 依赖精确评估函数把树搜到底；MCTS 用随机模拟近似估值，把“搜索深度”问题转化为“模拟次数”问题。注意最终规则：选被访问最多的走法，而不是胜率最高的——访问次数本身就是“被反复验证过”的证据。PDF 里只提了 UCB 的名字、没给公式，所以这里不写 UCB 公式，只按“胜率高、或还没怎么试过，越优先”来选。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> MCTS 是 AlphaGo 的心脏，也是从“确定性搜索”走向“随机模拟搜索”的分水岭。Minimax 依赖精确评估函数把树搜到底；MCTS 用随机模拟近似估值，把“搜索深度”问题转化为“模拟次数”问题。注意最终规则：选被访问最多的走法，而不是胜率最高的——访问次数本身就是“被反复验证过”的证据。PDF 里只提了 UCB 的名字、没给公式，所以这里不写 UCB 公式，只按“胜率高、或还没怎么试过，越优先”来选。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('minimax')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#e11d48] hover:text-[#e11d48] transition">39. Minimax / Alpha-Beta</button>
@@ -2164,7 +2171,7 @@
               <button id="sp-reset" class="px-2.5 py-1.5 rounded-lg border border-[#e5e2dc] bg-white text-[#66635e] hover:bg-[#f8f7f4] transition">重置</button>
             </div>
           </div>
-          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span>这个循环的威力在于：不需要任何人类数据或对手，Agent 靠和自己较劲不断变强，最终超越人类最强棋手。AlphaGo Zero、AlphaZero、乃至 OpenAI Five、AlphaStar 都沿用了同一范式。注意：这张卡是示意模拟——强度是 0–1 的抽象量，只演示“赢了就采纳、输了就保留”的棘轮机制；笔记里没有给 AlphaGo Zero 的具体数字（天数、比分、Elo），这里不编。</p>
+          <p class="text-xs text-[#4a4844] leading-relaxed"><span class="font-semibold text-[#059669]">为什么重要：</span> 这个循环的威力在于：不需要任何人类数据或对手，Agent 靠和自己较劲不断变强，最终超越人类最强棋手。AlphaGo Zero、AlphaZero、乃至 OpenAI Five、AlphaStar 都沿用了同一范式。注意：这张卡是示意模拟——强度是 0–1 的抽象量，只演示“赢了就采纳、输了就保留”的棘轮机制；笔记里没有给 AlphaGo Zero 的具体数字（天数、比分、Elo），这里不编。</p>
           <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#66635e]">
             <span>前置：</span>
             <button onclick="jumpToCard('mcts')" class="px-2 py-0.5 rounded-md bg-white border border-[#e5e2dc] hover:border-[#e11d48] hover:text-[#e11d48] transition">40. MCTS</button>
@@ -2233,13 +2240,12 @@ function translateDOM() {
   };
   walk(document.body);
 }
-function setLang(lang) {
-  currentLang = (lang === 'en') ? 'en' : 'zh';
-  try { localStorage.setItem('loop-orbit-lang', currentLang); } catch (e) {}
+function applyLanguage(lang) {
+  currentLang = lang;
   document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-CN';
   document.title = i18nL('Loop & Orbit \u4ea4\u4e92\u5f0f\u6570\u5b66\u56fe\u9274', 'Loop & Orbit \u00b7 Interactive Mathematical Atlas');
   const lt = document.getElementById('langToggle');
-  if (lt) lt.textContent = currentLang === 'en' ? 'Language: CN' : 'Language: EN';
+  if (lt) lt.textContent = currentLang === 'en' ? 'Language: ZH' : 'Language: EN';
   translateDOM();
   document.querySelectorAll('[title]').forEach(el => {
     const t = el.getAttribute('title');
@@ -2249,6 +2255,10 @@ function setLang(lang) {
   const sec = document.getElementById('conceptMapSection');
   const tmt = document.getElementById('toggleMapText');
   if (sec && tmt) tmt.textContent = sec.classList.contains('hidden') ? i18nL('\u5c55\u5f00\u903b\u8f91\u5173\u8054\u56fe\u8c31', 'Show the knowledge map') : i18nL('\u6536\u8d77\u903b\u8f91\u5173\u8054\u56fe\u8c31', 'Hide the knowledge map');
+}
+function setLang(lang) {
+  applyLanguage(lang);
+  try { localStorage.setItem('loop-orbit-lang', currentLang); } catch (e) {}
   try { renderConceptMap(); } catch (e) { console.warn('concept map failed to render:', e); }
   if (typeof updateMapVisuals === 'function') { try { updateMapVisuals(); } catch (e) {} }
   try {
@@ -4274,7 +4284,10 @@ function setLang(lang) {
         }
       }
       ctx.fillStyle = C.muted; ctx.font = '10.5px Noto Sans SC, sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(i18nTr('随机转移：80% 沿策略方向，20% 侧滑，每步成本 r = -0.2'), pad + 3, 18);
+      ctx.fillText(i18nL(
+        '随机转移：80% 沿策略方向，20% 侧滑，每步成本 r = -0.2',
+        'Transitions: 80% in the policy direction, 20% sideways. Step cost r = −0.2'
+      ), pad + 3, 18);
     }
 
     document.getElementById('bel-gamma').addEventListener('input', () => {
@@ -5612,8 +5625,14 @@ function setLang(lang) {
       ctx.beginPath(); ctx.moveTo(X(r), pad.t); ctx.lineTo(X(r), h - pad.b); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(X(r), Y(obj), 5, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = C.muted; ctx.font = '10.5px Noto Sans SC, sans-serif'; ctx.textAlign = 'left';
-      ctx.fillText(i18nTr('灰虚线 未裁剪 r·Â · 蓝线 裁剪后目标 · 红区超出 [1−ε, 1+ε]，蓝线变平 = 再想多迈一步也不给梯度'), pad.l, 14);
-      ctx.fillText(i18nTr('优势 Â 为正时夹子限制“多涨”，为负时限制“多跌”——拖动 Â 滑块看两边。'), pad.l, h - 6);
+      ctx.fillText(i18nL(
+        '灰虚线 未裁剪 r·Â · 蓝线 裁剪后目标 · 红区超出 [1−ε, 1+ε]，蓝线变平 = 再想多迈一步也不给梯度',
+        'Grey dashes: unclipped r·Â. Blue: clipped objective. Red: outside [1−ε, 1+ε].'
+      ), pad.l, 14);
+      ctx.fillText(i18nL(
+        '优势 Â 为正时夹子限制“多涨”，为负时限制“多跌”——拖动 Â 滑块看两边。',
+        'Positive Â clips gains from larger r. Negative Â clips gains from smaller r.'
+      ), pad.l, h - 6);
     }
     document.getElementById('ppo-r').addEventListener('input', drawPPO);
     document.getElementById('ppo-adv').addEventListener('input', drawPPO);
@@ -6356,13 +6375,13 @@ function setLang(lang) {
     });
   </script>
   <script>
-    // Language switch wiring (added for the bilingual build)
     (function () {
+      let savedLanguage;
+      try { savedLanguage = localStorage.getItem('loop-orbit-lang'); } catch (e) {}
+      applyLanguage(savedLanguage === 'zh' ? 'zh' : 'en');
+      document.documentElement.classList.remove('language-pending');
       const btn = document.getElementById('langToggle');
       if (btn) btn.addEventListener('click', () => setLang(currentLang === 'en' ? 'zh' : 'en'));
-      let saved = 'zh';
-      try { saved = localStorage.getItem('loop-orbit-lang') || 'zh'; } catch (e) {}
-      window.addEventListener('load', () => { setLang(saved); });
     })();
   </script>
 

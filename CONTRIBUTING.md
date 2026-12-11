@@ -16,6 +16,12 @@
 - Never commit API keys or secrets. Use environment variables or GitHub Secrets.
 - Tasks rotate; every task has an owner responsible for its result.
 
+## Documentation
+
+- Write repository documentation and new templates in English. Mark translated quotations when the original wording matters.
+- Use relative Markdown links to files and directories in the repository. Update incoming links when moving a document.
+- Preserve source language in original research data and in the math atlas's optional Chinese interface.
+
 ## Task board
 
 Loop & Orbit Research Board: Backlog → Literature Review → Research Design → AI Execution → Human Review → Completed.

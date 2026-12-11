@@ -27,10 +27,10 @@ The AI research commander handles research planning, literature surveys, critica
 
 ## Files
 
-- `research-principles.md` — the principles all work follows.
-- `ai-agent-charter.md` — what AI agents may and may not do.
-- `contribution-guide.md` — workflow, branch protection, and the task board.
-- `decision-log.md` — record of decisions, with date, context, and status.
+- [Research principles](research-principles.md)
+- [AI agent charter](ai-agent-charter.md)
+- [Contribution guide](contribution-guide.md) for the workflow and task board
+- [Decision log](decision-log.md) with dates, context, and status
 
 ## Repository visibility
 

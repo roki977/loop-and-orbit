@@ -1,4 +1,5 @@
 # Publications
 
-- `papers/` — paper drafts (workshop submissions). One folder per paper; every claim traces to an `experiments/` record.
-- `wechat/` — WeChat articles. `drafts/` for drafts, `published/` for published versions with date and link.
+- [Papers](papers/) contains workshop submissions, one folder per paper. Trace each claim to an [experiment record](../experiments/).
+- [Technical reports](technical-reports/) contains longer project reports.
+- [WeChat articles](wechat/) contains drafts, published versions, and archived material.

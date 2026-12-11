@@ -1,4 +1,4 @@
-# Experiment LO-EXP-XXX: <title>
+# Experiment LO-EXP-XXX `<title>`
 
 | Field | Content |
 |---|---|
@@ -13,4 +13,5 @@
 | How to reproduce | |
 
 ## Results (including negative results)
+
 ## Conclusions (labelled: fact / hypothesis / recommendation; human confirmation required)

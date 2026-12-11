@@ -26,7 +26,7 @@ It is a companion to `literature/` and `experiments/`, not a substitute for them
 
 ## How to use it as a reference
 
-1. Open `demo/index.html` in a browser (internet access required), then use **Language: EN** for English.
+1. Open `demo/index.html` in a browser with internet access. It opens in English on a first visit. Use the language button to switch languages.
 2. Locate a topic through the filter pills, a concept-map node, or a learning path.
 3. Perturb the controls, then read the formula and the "Why it matters" note; follow the derivation bridges for the mathematical connection to neighbouring topics.
 4. For anything you intend to cite, open the reference link and verify the primary source. Cite the source, not this atlas.
@@ -39,4 +39,4 @@ It is a companion to `literature/` and `experiments/`, not a substitute for them
 
 ## Maintenance convention
 
-`index.html` is kept byte-identical to the supplied artifact (SHA-256 recorded in `README.md`); positioning, usage, and evaluation live in separate documents: `INTRO.md` (this file), `README.md` (usage and limitations), and `REVIEW.md` (assessment). No fabricated citations, results, or benchmark numbers are introduced here.
+The atlas runs from a single HTML file. See the [demo README](README.md) for usage and limitations and the [demo review](REVIEW.md) for the original assessment and subsequent fixes.

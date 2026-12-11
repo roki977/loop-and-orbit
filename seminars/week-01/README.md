@@ -4,6 +4,6 @@ Research infrastructure: create the GitHub Organization, create research-hub, se
 
 Foundation reading: history of RL and its key turning points; general vs. specialized agents; Novelty Gate; LLM RL research map.
 
-Reading: the 13-paper list in `literature/bibliography.bib`.
+See the [bibliography](../../literature/bibliography.bib) for the 13-paper reading list.
 
 Deliverables: knowledge base + preliminary literature review.

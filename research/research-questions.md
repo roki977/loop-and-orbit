@@ -1,6 +1,6 @@
 # Research Questions
 
-Status: candidates. The main line is **not decided**. A candidate is adopted only after it passes the Novelty Gate (`novelty-assessment.md`) and a human decision is recorded in `governance/decision-log.md`.
+The main line is **undecided**. To adopt a candidate, it must pass the [Novelty Gate](novelty-assessment.md) and the team must record its decision in the [decision log](../governance/decision-log.md).
 
 ## Five candidate directions (2026-11-17)
 
@@ -35,7 +35,9 @@ Status: candidates. The main line is **not decided**. A candidate is adopted onl
 - **A2 — The cost of adaptation (evaluation dimension).** *The Cost of Strategic Adaptation.* What does adaptation cost in extra reasoning, calls, memory, and interaction? Adaptation speed, API token cost, strategy stability, forgetting old opponents, overreacting to new ones.
 - **A3 — Memory helps or hurts (mechanism variable).** *When Does Memory Help or Hurt Agent Decisions?* Compare no memory, full history, summarized memory, strategic memory, stale memory. The point is not to prove memory useful again, but to find the conditions under which it hurts.
 
-## Pilot: LO-EXP-001
+## LO-EXP-001 pilot plan
+
+See the [Pilot v0 record](../experiments/LO-EXP-001/README.md) for the runs carried out so far.
 
 - **Question:** Can agents transfer strategic knowledge across games?
 - **H1:** Experience accumulated in game A helps an LLM agent form an effective strategy faster in a structurally similar but different game B.

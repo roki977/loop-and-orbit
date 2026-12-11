@@ -1,10 +1,14 @@
 # Review: Interactive Math Atlas Demo and Its Explanatory Apparatus
 
 **Reviewed:** 2026-11-25
+
 **Scope:** `demo/index.html` (single-file demo, 648,993 bytes, ~6,370 lines) - the teaching design, the explanations, the reference apparatus, and the implementation as it affects both.
+
 **Method:** static source inspection; headless Chrome (Playwright) load, language toggle, slider/filter/node/edge interaction, and per-card DOM audit; HTTP status check of every unique external content link; arXiv metadata cross-check of all 10 cited papers.
 
-This document follows the repository convention of separating **facts** (verified), **assessment** (judgement), and **recommendations** (not yet implemented). It evaluates a demo artifact; it is not a research result or a publication claim. Most of the mathematics covered here is general textbook background, not this repository's research focus; see `INTRO.md` for the scope boundary.
+**Language update.** The atlas now opens in English on a first visit and retains the saved language preference. The Bellman and PPO canvas labels and the spacing after "Why it matters" have been corrected. The observations below describe the originally reviewed version.
+
+This review covers the mathematics atlas as a teaching reference. See the [project introduction](INTRO.md) for how it supports the research.
 
 ---
 
@@ -33,7 +37,7 @@ This document follows the repository convention of separating **facts** (verifie
 
 - No framework and no build step: vanilla JS, `<canvas>` with device-pixel-ratio scaling, KaTeX auto-render, Tailwind utility classes.
 - Bilingual support is implemented as large ZH/EN phrase dictionaries plus substring replacement over DOM text nodes and canvas label strings, not as structured i18n message keys.
-- Several curves are closed-form scripts rather than experiments: `agNoAug`, `agWithAug`, `trAcc`, `kfFoldScore`, `kfLeakScore`, `bgOOBErr`, `esCurves`, `spVsRandom`. The word 示意 ("schematic/illustrative") appears in 9 source lines.
+- Several curves are closed-form scripts rather than experiments: `agNoAug`, `agWithAug`, `trAcc`, `kfFoldScore`, `kfLeakScore`, `bgOOBErr`, `esCurves`, `spVsRandom`. The Chinese label for "schematic" or "illustrative" appeared on nine source lines.
 - At 1440px, 6 cards in ZH mode and 3 in EN mode have display formulas wider than their container (SHAP, ReLU, Boosting among the EN cases). Card heights range 586-894 px.
 
 ---
@@ -76,12 +80,12 @@ The single highest-value improvement is not another module - it is a small label
 
 ---
 
-## 3. Recommendations (not implemented; the demo was kept byte-identical)
+## 3. Original recommendations
 
 1. Add a per-card badge: "computed from data" vs "illustrative simulation", and name the seeded generator or analytic function used.
 2. Write "Why it matters" notes for the remaining 16 cards; keep the existing caveat-first style.
 3. Replace phrase-substitution i18n with structured message keys shared by DOM and canvas; add a smoke assertion that EN mode leaves no Chinese characters in either DOM text or canvas labels.
-4. Fix the duplicated "80% 80%" / "20% 20%" annotation, the "Â" typo, and the missing space after "Why it matters:".
+4. Fix the duplicated percentages in the Bellman annotation, the malformed PPO labels, and the missing space after "Why it matters." **Completed.**
 5. Wrap long display formulas or allow a full-width expandable view; remove `justify-between` on stretched cards; make the filter bar's horizontal scroll discoverable.
 6. Add inline citation anchors (claim -> source), access dates, and one primary source per group; switch the textbook link to HTTPS or a stable archival URL.
 7. Vendor or pin Tailwind/KaTeX/fonts with a local fallback so the atlas works offline; add a lightweight Playwright smoke test to CI.
